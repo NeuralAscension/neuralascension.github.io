@@ -21,7 +21,6 @@
 <h3>Overview</h3>
 <a href="../README.html">SpikesPeak</a>
 <a href="../SpikesPeak_Status.html">SpikesPeak — Running Status Log</a>
-<a href="../CLAUDE.html">SpikesPeak — instructions for agents</a>
 <h3>User Guide</h3>
 <a href="../user_docs/GUI-Guide.html">SpikesPeak — GUI Guide (with screenshots)</a>
 <a href="../user_docs/README.html">SpikesPeak — User Guide</a>
@@ -599,7 +598,7 @@ blanket <code>pkill -f brave</code> closes the operator's real windows. Beware t
 also matches <strong>the shell running it</strong>, which kills your own command instead — match on
 <code>user-data-dir=/tmp/spikespeak_guitest</code> and signal the pids.</p>
 <h2 id="1b-the-python-suite-the-offline-half-and-it-was-ungated-until-2026-08-30">1b. The Python suite — the offline half, and it was ungated until 2026-08-30<a class="headerlink" href="#1b-the-python-suite-the-offline-half-and-it-was-ungated-until-2026-08-30" title="Permanent link">#</a></h2>
-<pre><code class="language-bash">python -m unittest discover python/tests        # 190 tests, ~16 s
+<pre><code class="language-bash">python -m unittest discover python/tests        # 197 tests, ~16 s
 </code></pre>
 <p><strong>It needs numpy.</strong> Six of the nineteen files import it at module scope — the ones that touch real
 signal data (<code>band_response</code>, <code>openephys_export</code>, <code>reader_all_channels</code>, <code>reader_scale</code>,
@@ -708,9 +707,13 @@ counting suites saw four Python files and assumed the gate covered them.</p>
 <td><code>test_column_grid.py</code></td>
 <td>every column-band control is placed in the live view's CSS grid</td>
 </tr>
+<tr>
+<td><code>test_docs_private_files.py</code></td>
+<td><strong>a file on the docs builder's <code>PRIVATE</code> list never becomes a page of the docs book, and no page links to it.</strong> Added 2026-12-28 (#1026)</td>
+</tr>
 </tbody>
 </table>
-<p>Twenty files, <strong>192 tests</strong> as of 2026-09-02.</p>
+<p>Twenty-one files, <strong>197 tests</strong> as of 2026-12-28.</p>
 <p><strong>This table has now been wrong twice, the same way.</strong> It said five files and 121 tests until
 <code>test_band_response.py</code> was added on 2026-08-31 — and the five missing tests were exactly the file
 it had forgotten. Then on 2026-09-01 the Linux run updated the page's <em>headline</em> totals to

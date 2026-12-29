@@ -21,7 +21,6 @@
 <h3>Overview</h3>
 <a href="../README.html">SpikesPeak</a>
 <a href="../SpikesPeak_Status.html">SpikesPeak — Running Status Log</a>
-<a href="../CLAUDE.html">SpikesPeak — instructions for agents</a>
 <h3>User Guide</h3>
 <a href="../user_docs/GUI-Guide.html">SpikesPeak — GUI Guide (with screenshots)</a>
 <a href="../user_docs/README.html">SpikesPeak — User Guide</a>
@@ -259,6 +258,10 @@ a convenience, not the recipe.</p>
 <li>To control <strong>ordering</strong> in an <em>ungrouped</em> section, add the filename to the <code>PRIORITY</code> dict in
    <code>build_docs.py</code> (lower number sorts earlier; unlisted files sort alphabetically after). In a grouped
    section the order inside <code>GROUPS</code> wins, so <code>PRIORITY</code> does not apply.</li>
+<li><strong>To keep a file out of the book, name it in <code>PRIVATE</code></strong> in <code>build_docs.py</code>. The book goes to a public
+   website, and every <code>.md</code> file in an included directory becomes a page unless it is on that list, the repo root
+   included. A private file gets no page, and a link to it becomes plain text. <code>CLAUDE.md</code> is on the list (#1026);
+   <code>python/tests/test_docs_private_files.py</code> fails if it becomes a page again.</li>
 </ol>
 <h2 id="nav-grouping-how-a-long-section-stays-navigable">Nav grouping (how a long section stays navigable)<a class="headerlink" href="#nav-grouping-how-a-long-section-stays-navigable" title="Permanent link">#</a></h2>
 <p><code>developer_docs/</code> is around sixty pages. One alphabetical list that long is a wall rather than a map,
